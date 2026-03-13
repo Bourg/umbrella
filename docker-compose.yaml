@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:18
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: umbrella_admin
+      POSTGRES_PASSWORD: umbrella_admin_local
+      POSTGRES_DB: umbrella
