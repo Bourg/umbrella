@@ -13,7 +13,7 @@
     "lint": "eslint",
     "format": "prettier --check .",
     "check": "prettier --write . && eslint --fix",
-    "codegen": "oazapfts openapi/soundcloud.json src/generated/oazapfts/soundcloud.ts --argumentStyle object",
+    "codegen": "oazapfts openapi/soundcloud.json src/generated/oazapfts/soundcloud.server.ts --argumentStyle object",
     "post-cta-init": "npx -y create-db@latest --user-agent tanstack/tsrouter",
     "db:generate": "dotenv -e .env.local -- prisma generate",
     "db:push": "dotenv -e .env.local -- prisma db push",
