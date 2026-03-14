@@ -13,6 +13,7 @@
     "lint": "eslint",
     "format": "prettier --check .",
     "check": "prettier --write . && eslint --fix",
+    "codegen": "oazapfts openapi/soundcloud.json src/generated/oazapfts/soundcloud.ts --argumentStyle object",
     "post-cta-init": "npx -y create-db@latest --user-agent tanstack/tsrouter",
     "db:generate": "dotenv -e .env.local -- prisma generate",
     "db:push": "dotenv -e .env.local -- prisma db push",
@@ -21,6 +22,7 @@
     "db:seed": "dotenv -e .env.local -- prisma db seed"
   },
   "dependencies": {
+    "@oazapfts/runtime": "^1.2.0",
     "@prisma/adapter-pg": "^7.4.2",
     "@prisma/client": "^7.4.2",
     "@tailwindcss/vite": "^4.1.18",
@@ -54,6 +56,7 @@
     "@vitejs/plugin-react": "^5.1.4",
     "dotenv-cli": "^11.0.0",
     "jsdom": "^28.1.0",
+    "oazapfts": "^7.4.2",
     "prettier": "^3.8.1",
     "tsx": "^4.21.0",
     "typescript": "^5.7.2",
