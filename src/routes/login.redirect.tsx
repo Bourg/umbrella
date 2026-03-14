@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
-import { completeLogin } from '#/lib/login.server.ts';
+import { completeLoginFn } from '#/lib/login.functions.ts';
 import { redirect } from '@tanstack/router-core';
 
 export const Route = createFileRoute('/login/redirect')({
@@ -10,9 +10,9 @@ export const Route = createFileRoute('/login/redirect')({
     state,
   }),
   loader: async ({ deps: { code, state } }) => {
-    await completeLogin({ code, state });
+    await completeLoginFn({ data: { code, state } });
 
-    throw redirect({ to: '/home' });
+    throw redirect({ to: '/dashboard' });
   },
   component: RouteComponent,
 });
