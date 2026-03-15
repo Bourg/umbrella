@@ -16,13 +16,23 @@ export interface OngoingLogin {
 }
 
 export interface Login {
+  profile: Profile;
+  oauth: OAuthState;
+}
+
+export interface OAuthState {
   accessToken: string;
   refreshToken: string;
   expiresAt: number;
 }
 
-export function useAppSession() {
-  return useSession<SessionData>({
+export interface Profile {
+  username?: string;
+  fullName?: string;
+}
+
+export async function useAppSession() {
+  const session = await useSession<SessionData>({
     name: 'umbrella-session',
     password: settings.sessionSecret,
     cookie: {
@@ -31,4 +41,6 @@ export function useAppSession() {
       httpOnly: true,
     },
   });
+
+  return session;
 }

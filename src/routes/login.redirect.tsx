@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
-import { completeLoginFn } from '#/lib/login.functions.ts';
 import { redirect } from '@tanstack/router-core';
+import { completeLoginFn } from '#/lib/login/login.functions.ts';
 
 export const Route = createFileRoute('/login/redirect')({
   validateSearch: z.object({ code: z.string(), state: z.string() }),
@@ -14,11 +14,4 @@ export const Route = createFileRoute('/login/redirect')({
 
     throw redirect({ to: '/dashboard' });
   },
-  component: RouteComponent,
 });
-
-function RouteComponent() {
-  const b = Route.useLoaderData();
-
-  return <pre>{JSON.stringify(b, null, 2)}</pre>;
-}

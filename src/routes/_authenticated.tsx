@@ -1,14 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { redirect } from '@tanstack/router-core';
-import { useAccessTokenFn } from '#/lib/login.functions.ts';
+import {
+  getProfileFn,
+  resetLoginAndGoHomeFn,
+} from '#/lib/login/login.functions.ts';
 
 export const Route = createFileRoute('/_authenticated')({
   beforeLoad: async () => {
-    const accessToken = await useAccessTokenFn();
-    if (accessToken == null) {
-      throw redirect({ to: '/' });
+    const profile = await getProfileFn();
+    if (profile == null) {
+      throw await resetLoginAndGoHomeFn();
+    } else {
+      return { profile };
     }
-
-    return { accessToken };
   },
 });
