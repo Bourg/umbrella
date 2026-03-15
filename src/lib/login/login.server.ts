@@ -1,5 +1,9 @@
 import { useAppSession } from '#/lib/session.server.ts';
 import { createServerOnlyFn } from '@tanstack/react-start';
+import { refreshLogin } from '#/lib/login/refreshLogin.server.ts';
+
+// Overlap refresh with the active token by 1 minute
+const REFRESH_OVERLAP_MS = 60 * 1000;
 
 /**
  * Get the user's current access token.
@@ -16,11 +20,13 @@ export const useAccessToken = createServerOnlyFn(async () => {
     return null;
   }
 
-  // TODO improve / add refresh token handling
-  if (login.oauth.expiresAt <= new Date().getTime()) {
-    await session.update({ login: undefined, ongoingLogin: undefined });
-    return null;
+  if (login.oauth.expiresAt - REFRESH_OVERLAP_MS <= new Date().getTime()) {
+    console.log('refreshing access token');
+    const updatedLogin = await refreshLogin();
+    console.log('access token refreshed');
+    return updatedLogin.oauth.accessToken;
+  } else {
+    console.log('access token still good');
+    return login.oauth.accessToken;
   }
-
-  return login.oauth.accessToken;
 });

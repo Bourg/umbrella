@@ -27,12 +27,13 @@ export interface OAuthState {
 }
 
 export interface Profile {
+  urn: string;
   username?: string;
   fullName?: string;
 }
 
 export async function useAppSession() {
-  const session = await useSession<SessionData>({
+  return useSession<SessionData>({
     name: 'umbrella-session',
     password: settings.sessionSecret,
     cookie: {
@@ -41,6 +42,4 @@ export async function useAppSession() {
       httpOnly: true,
     },
   });
-
-  return session;
 }
