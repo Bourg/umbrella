@@ -2,12 +2,12 @@ import { useAppSession } from '#/lib/session.server.ts';
 import { createServerOnlyFn } from '@tanstack/react-start';
 import { getMe } from '#/soundcloud.server.ts';
 import { ok } from '@oazapfts/runtime';
-import { blankAsUndefined } from '#/lib/utils.ts';
-import { getOAuth } from '#/lib/login/accessToken.server.ts';
+import { fetchTokens } from '#/lib/auth/fetchTokens.server.ts';
 import { redirect } from '@tanstack/router-core';
-import { resetLoginAndGoHomeFn } from '#/lib/login/login.functions.ts';
+import { resetLoginAndGoHomeFn } from '#/lib/auth/login.functions.ts';
 import { bearerAuth } from '#/lib/auth.server.ts';
 import { z } from 'zod';
+import { upsertUser } from '#/lib/auth/userRepository.server.ts';
 
 export interface CompleteLoginOptions {
   state: string;
@@ -28,30 +28,29 @@ export const completeLogin = createServerOnlyFn(
       throw redirect({ to: '/' });
     }
 
-    const oauth = await getOAuth({
+    const fetchedTokens = await fetchTokens({
       code,
       codeVerifier,
     });
-    if (oauth == null) {
+    if (fetchedTokens == null) {
       throw await resetLoginAndGoHomeFn();
     }
 
-    const me = await fetchMe(oauth.accessToken);
+    const { urn } = await fetchMe(fetchedTokens.accessToken);
 
+    await upsertUser(urn, fetchedTokens);
+
+    // Do not update the session until the tokens are persisted
     await session.update({
       ongoingLogin: undefined,
       login: {
-        oauth,
-        profile: {
-          urn: me.urn,
-          username: blankAsUndefined(me.username),
-          fullName: blankAsUndefined(me.full_name),
-        },
+        urn,
       },
     });
   },
 );
 
+// TODO move this out to an api package
 const meValidator = z.object({
   urn: z.string(),
   username: z.string().optional(),

@@ -1,16 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
-import {
-  getProfileFn,
-  resetLoginAndGoHomeFn,
-} from '#/lib/login/login.functions.ts';
+import { getMe } from '#/generated/oazapfts/soundcloud.server.ts';
+import { ok } from '@oazapfts/runtime';
+import { createServerFn } from '@tanstack/react-start';
+import { bearerAuth } from '#/lib/auth.server.ts';
 
+const getMeFn = createServerFn({ method: 'GET' }).handler(async () => {
+  return await ok(getMe(await bearerAuth()));
+});
 export const Route = createFileRoute('/_authenticated')({
   beforeLoad: async () => {
-    const profile = await getProfileFn();
-    if (profile == null) {
-      throw await resetLoginAndGoHomeFn();
-    } else {
-      return { profile };
-    }
+    const profile = await getMeFn();
+
+    return { profile };
   },
 });

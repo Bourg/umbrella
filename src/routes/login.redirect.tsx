@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { redirect } from '@tanstack/router-core';
-import { completeLoginFn } from '#/lib/login/login.functions.ts';
+import { completeLoginFn } from '#/lib/auth/login.functions.ts';
 
 export const Route = createFileRoute('/login/redirect')({
   validateSearch: z.object({ code: z.string(), state: z.string() }),

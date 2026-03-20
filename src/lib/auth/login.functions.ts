@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { useAppSession } from '#/lib/session.server.ts';
-import { initiateLogin } from '#/lib/login/initiateLogin.server.ts';
-import { completeLogin } from '#/lib/login/completeLogin.server.ts';
+import { initiateLogin } from '#/lib/auth/initiateLogin.server.ts';
+import { completeLogin } from '#/lib/auth/completeLogin.server.ts';
 import { redirect } from '@tanstack/router-core';
 
 export const isLoggedInFn = createServerFn({ method: 'GET' }).handler(
@@ -10,14 +10,6 @@ export const isLoggedInFn = createServerFn({ method: 'GET' }).handler(
     const session = await useAppSession();
 
     return session.data.login != null;
-  },
-);
-
-export const getProfileFn = createServerFn({ method: 'GET' }).handler(
-  async () => {
-    const session = await useAppSession();
-
-    return session.data.login?.profile ?? null;
   },
 );
 

@@ -1,7 +1,7 @@
 import { useAppSession } from '#/lib/session.server.ts';
 import { redirect } from '@tanstack/router-core';
 import { createServerOnlyFn } from '@tanstack/react-start';
-import { settings } from '#/lib/login/settings.ts';
+import { settings } from '#/lib/auth/settings.ts';
 import { hash, randomBytes } from 'node:crypto';
 
 export async function initiateLogin() {

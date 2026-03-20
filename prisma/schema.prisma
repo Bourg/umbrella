@@ -7,8 +7,12 @@ datasource db {
   provider = "postgresql"
 }
 
-model Todo {
-  id        Int      @id @default(autoincrement())
-  title     String
-  createdAt DateTime @default(now())
+model User {
+  urn String @id
+  encryptedAccessToken String
+  accessTokenIv String
+  accessTokenExpiresAt DateTime @db.Timestamptz()
+  encryptedRefreshToken String
+  refreshTokenIv String
 }
+

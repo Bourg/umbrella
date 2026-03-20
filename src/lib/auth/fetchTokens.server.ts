@@ -1,7 +1,6 @@
 import { createServerOnlyFn } from '@tanstack/react-start';
-import { settings } from '#/lib/login/settings.ts';
+import { settings } from '#/lib/auth/settings.ts';
 import { z } from 'zod';
-import type { OAuthState } from '#/lib/session.server.ts';
 
 const accessTokenBodyValidator = z.object({
   access_token: z.string(),
@@ -10,15 +9,21 @@ const accessTokenBodyValidator = z.object({
   refresh_token: z.string(),
 });
 
-export type GetOAuthOptions =
+export interface FetchedTokens {
+  accessToken: string;
+  expiresIn: number;
+  refreshToken: string;
+}
+
+export type FetchTokensOptions =
   | {
       code: string;
       codeVerifier: string;
     }
   | { refreshToken: string };
 
-export const getOAuth = createServerOnlyFn(
-  async (options: GetOAuthOptions): Promise<OAuthState | null> => {
+export const fetchTokens = createServerOnlyFn(
+  async (options: FetchTokensOptions): Promise<FetchedTokens | null> => {
     const accessTokenResponse = await fetchAccessToken(options);
     if (!accessTokenResponse.ok) {
       return null;
@@ -26,17 +31,16 @@ export const getOAuth = createServerOnlyFn(
 
     const accessTokenBodyRaw = await accessTokenResponse.json();
     const accessTokenBody = accessTokenBodyValidator.parse(accessTokenBodyRaw);
-    const expiresAt = new Date().getTime() + accessTokenBody.expires_in * 1000;
 
     return {
       accessToken: accessTokenBody.access_token,
       refreshToken: accessTokenBody.refresh_token,
-      expiresAt,
+      expiresIn: accessTokenBody.expires_in,
     };
   },
 );
 
-function fetchAccessToken(options: GetOAuthOptions) {
+function fetchAccessToken(options: FetchTokensOptions) {
   const body = {
     client_id: settings.clientId,
     client_secret: settings.clientSecret,

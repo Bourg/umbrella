@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { redirect } from '@tanstack/router-core';
-import { initiateLoginFn, isLoggedInFn } from '#/lib/login/login.functions.ts';
+import { initiateLoginFn, isLoggedInFn } from '#/lib/auth/login.functions.ts';
 
 export const Route = createFileRoute('/')({
   component: App,

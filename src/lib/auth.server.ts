@@ -1,6 +1,6 @@
 import { createServerOnlyFn } from '@tanstack/react-start';
 import type { RequestOpts } from '@oazapfts/runtime';
-import { useAccessToken } from '#/lib/login/login.server.ts';
+import { obtainCurrentUserAccessToken } from '#/lib/auth/login.server.ts';
 
 interface BearerAuthOptions extends RequestOpts {
   accessToken?: string;
@@ -9,7 +9,9 @@ interface BearerAuthOptions extends RequestOpts {
 export const bearerAuth = createServerOnlyFn(
   async (opts: BearerAuthOptions = {}) => {
     const accessToken =
-      'accessToken' in opts ? opts.accessToken : await useAccessToken();
+      'accessToken' in opts
+        ? opts.accessToken
+        : await obtainCurrentUserAccessToken();
 
     if (accessToken == null) {
       throw new Error('No access token available');

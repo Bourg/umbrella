@@ -16,20 +16,7 @@ export interface OngoingLogin {
 }
 
 export interface Login {
-  profile: Profile;
-  oauth: OAuthState;
-}
-
-export interface OAuthState {
-  accessToken: string;
-  refreshToken: string;
-  expiresAt: number;
-}
-
-export interface Profile {
   urn: string;
-  username?: string;
-  fullName?: string;
 }
 
 export async function useAppSession() {

@@ -54,7 +54,7 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 
 export const ModelName = {
-  Todo: 'Todo',
+  User: 'User',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -73,14 +73,17 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel =
   (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
 
-export const TodoScalarFieldEnum = {
-  id: 'id',
-  title: 'title',
-  createdAt: 'createdAt',
+export const UserScalarFieldEnum = {
+  urn: 'urn',
+  encryptedAccessToken: 'encryptedAccessToken',
+  accessTokenIv: 'accessTokenIv',
+  accessTokenExpiresAt: 'accessTokenExpiresAt',
+  encryptedRefreshToken: 'encryptedRefreshToken',
+  refreshTokenIv: 'refreshTokenIv',
 } as const;
 
-export type TodoScalarFieldEnum =
-  (typeof TodoScalarFieldEnum)[keyof typeof TodoScalarFieldEnum];
+export type UserScalarFieldEnum =
+  (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',
